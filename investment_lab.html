@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Investment Lab — Student Investment Club · Dubai, UAE</title>
+<meta name="description" content="Where students learn to think like investors. Real company research using real Wall Street methods. Founded by Adam Vea Sulaye, age 15.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0A0A0A;
+  --ink2: #3A3A3A;
+  --ink3: #7A7A7A;
+  --gold: #B8962E;
+  --gold-light: #F5EDD6;
+  --paper: #FAFAF8;
+  --paper2: #F2F2EE;
+  --paper3: #E8E8E2;
+  --border: rgba(0,0,0,0.09);
+  --border2: rgba(0,0,0,0.16);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--paper); font-family: 'Inter', sans-serif; color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+
+/* NAV */
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 54px;
+  background: var(--ink);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; color: #fff; letter-spacing: 0.04em; }
+.logo-mark {
+  width: 28px; height: 28px; border-radius: 5px;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: var(--ink);
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.03em; transition: color 0.15s; }
+.nav-links a:hover { color: #fff; }
+.nav-mobile-toggle { display: none; background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+
+/* TICKER */
+.ticker-bar {
+  background: #111;
+  border-top: 0.5px solid rgba(255,255,255,0.06);
+  padding: 7px 40px;
+  display: flex; gap: 28px; overflow-x: auto;
+  align-items: center; white-space: nowrap;
+}
+.ticker-bar::-webkit-scrollbar { display: none; }
+.tick { display: flex; align-items: center; gap: 7px; }
+.tick-sym { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+.tick-note { font-size: 10px; }
+.up { color: #4CAF7D; }
+.tick-divider { width: 0.5px; height: 12px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+
+/* HERO */
+.hero { padding: 72px 40px 56px; max-width: 760px; margin: 0 auto; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-eyebrow .line { width: 28px; height: 0.5px; background: var(--gold); }
+.hero h1 { font-size: 44px; font-weight: 500; line-height: 1.12; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.025em; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p { font-size: 16px; color: var(--ink2); line-height: 1.75; margin-bottom: 32px; max-width: 520px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-p {
+  font-size: 12px; font-weight: 500; padding: 11px 24px;
+  background: var(--ink); color: #fff; letter-spacing: 0.05em;
+  border: none; border-radius: 4px; cursor: pointer; text-transform: uppercase;
+  transition: opacity 0.15s;
+}
+.btn-p:hover { opacity: 0.85; }
+.btn-s {
+  font-size: 12px; padding: 11px 24px; letter-spacing: 0.05em;
+  background: transparent; color: var(--ink); text-transform: uppercase;
+  border: 0.5px solid var(--border2); border-radius: 4px; cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-s:hover { background: var(--paper2); }
+
+/* STATS */
+.stats { background: var(--ink); padding: 28px 40px; display: flex; gap: 52px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; gap: 5px; }
+.stat-n { font-size: 26px; font-weight: 500; color: #fff; }
+.gold-text { color: var(--gold); }
+.stat-l { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* SECTIONS */
+.section { padding: 56px 40px; max-width: 760px; margin: 0 auto; }
+.sec-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--ink3); text-transform: uppercase; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::after { content: ''; width: 32px; height: 0.5px; background: var(--border2); }
+.sec-h { font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 22px; letter-spacing: -0.015em; }
+
+/* REPORTS */
+.reports { border: 0.5px solid var(--border2); border-radius: 6px; overflow: hidden; }
+.rcard {
+  background: #fff; border-bottom: 0.5px solid var(--border);
+  padding: 22px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  cursor: pointer; transition: background 0.12s; text-decoration: none; color: inherit;
+}
+.rcard:last-child { border-bottom: none; }
+.rcard:hover { background: var(--paper); }
+.rcard:hover .rarrow { transform: translateX(4px); }
+.rleft { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.rticker {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.07em;
+  background: var(--gold-light); color: var(--gold);
+  padding: 3px 8px; border-radius: 3px; align-self: flex-start; text-transform: uppercase;
+}
+.rtitle { font-size: 15px; font-weight: 500; color: var(--ink); }
+.rdesc { font-size: 13px; color: var(--ink2); line-height: 1.58; }
+.rmeta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 3px; }
+.rmeta span { font-size: 11px; color: var(--ink3); display: flex; align-items: center; gap: 4px; }
+.rarrow { color: var(--ink3); flex-shrink: 0; margin-top: 3px; transition: transform 0.15s; font-size: 18px; }
+.rcard-coming {
+  background: var(--paper2); padding: 22px 24px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; opacity: 0.6;
+}
+
+/* ABOUT */
+.about {
+  background: #fff; border: 0.5px solid var(--border2);
+  border-radius: 6px; padding: 28px; display: flex; gap: 22px;
+}
+.av {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--ink); border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 500; color: var(--gold); flex-shrink: 0;
+}
+.aname { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.atitle { font-size: 12px; color: var(--ink3); margin-bottom: 14px; line-height: 1.5; }
+.abio { font-size: 14px; color: var(--ink2); line-height: 1.7; margin-bottom: 16px; }
+.atags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.atag {
+  font-size: 11px; padding: 4px 11px;
+  background: var(--paper2); border: 0.5px solid var(--border2);
+  border-radius: 3px; color: var(--ink2);
+}
+.alinks { display: flex; gap: 8px; flex-wrap: wrap; }
+.alink {
+  font-size: 12px; display: flex; align-items: center; gap: 6px;
+  color: var(--ink2); background: var(--paper2);
+  border: 0.5px solid var(--border2);
+  padding: 7px 15px; border-radius: 4px;
+  transition: background 0.15s;
+}
+.alink:hover { background: var(--paper3); }
+
+/* NEWSLETTER */
+.nl-card { background: var(--ink); border-radius: 6px; padding: 36px; }
+.nl-badge {
+  display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+  background: var(--gold); color: var(--ink);
+  padding: 3px 9px; border-radius: 3px; margin-bottom: 14px; text-transform: uppercase;
+}
+.nl-card h3 { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 10px; letter-spacing: -0.015em; }
+.nl-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.72; margin-bottom: 22px; max-width: 460px; }
+.nl-form { display: flex; flex-direction: column; gap: 9px; max-width: 360px; }
+.nl-input {
+  font-size: 13px; padding: 11px 15px; font-family: 'Inter', sans-serif;
+  border-radius: 4px; border: 0.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07); color: #fff; outline: none;
+}
+.nl-input:focus { border-color: rgba(255,255,255,0.35); }
+.nl-input::placeholder { color: rgba(255,255,255,0.3); }
+.nl-btn {
+  font-size: 12px; font-weight: 500; padding: 11px;
+  background: var(--gold); color: var(--ink); font-family: 'Inter', sans-serif;
+  border: none; border-radius: 4px; cursor: pointer;
+  letter-spacing: 0.05em; text-transform: uppercase; transition: opacity 0.15s;
+}
+.nl-btn:hover { opacity: 0.88; }
+
+/* DIVIDER */
+.divider { height: 0.5px; background: var(--border); margin: 0 40px; }
+
+/* FOOTER */
+.footer {
+  background: var(--ink); padding: 22px 40px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-l { font-size: 11px; color: rgba(255,255,255,0.3); }
+.footer-r { display: flex; gap: 22px; }
+.footer-r a { font-size: 11px; color: rgba(255,255,255,0.4); transition: color 0.15s; }
+.footer-r a:hover { color: rgba(255,255,255,0.8); }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: block; }
+  .ticker-bar { padding: 7px 20px; }
+  .hero { padding: 48px 20px 40px; }
+  .hero h1 { font-size: 32px; }
+  .stats { padding: 24px 20px; gap: 32px; }
+  .section { padding: 40px 20px; }
+  .about { flex-direction: column; }
+  .nl-card { padding: 24px 20px; }
+  .divider { margin: 0 20px; }
+  .footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-mark">IL</div>
+    THE INVESTMENT LAB
+  </div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn <i class="ti ti-external-link" style="font-size:10px"></i></a></li>
+  </ul>
+  <button class="nav-mobile-toggle" aria-label="Open menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar" role="marquee" aria-label="Coverage tracker">
+  <div class="tick">
+    <span class="tick-sym">SPCX</span>
+    <span class="tick-note up">IPO · June 12, 2026</span>
+  </div>
+  <div class="tick-divider"></div>
+  <div class="tick">
+    <span class="tick-sym">AAPL</span>
+    <span class="tick-note" style="color:rgba(255,255,255,0.55)">Covered</span>
+  </div>
+  <div class="tick-divider"></div>
+  <div class="tick">
+    <span class="tick-sym">TSLA</span>
+    <span class="tick-note" style="color:rgba(255,255,255,0.55)">Covered</span>
+  </div>
+  <div class="tick-divider"></div>
+  <div class="tick">
+    <span class="tick-sym">NVDA</span>
+    <span class="tick-note" style="color:rgba(255,255,255,0.3)">Coming Summer 2026</span>
+  </div>
+  <div class="tick-divider"></div>
+  <div class="tick">
+    <span class="tick-sym">AMZN</span>
+    <span class="tick-note" style="color:rgba(255,255,255,0.3)">Coming Summer 2026</span>
+  </div>
+  <div class="tick-divider"></div>
+  <div class="tick">
+    <span class="tick-sym">MSFT</span>
+    <span class="tick-note" style="color:rgba(255,255,255,0.3)">Coming Summer 2026</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="line"></div>
+    School Investment Club · Dubai, UAE · Est. 2026
+    <div class="line"></div>
+  </div>
+  <h1>Where students learn to<br>think like <em>investors.</em></h1>
+  <p>We break down real companies using the same frameworks professional analysts use on Wall Street. No finance degree required — just curiosity and the willingness to figure it out.</p>
+  <div class="hero-actions">
+    <a href="#research" class="btn-p">Read the research →</a>
+    <a href="#newsletter" class="btn-s">Subscribe to newsletter</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-n">3<span class="gold-text">+</span></span>
+    <span class="stat-l">Reports published</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">$<span class="gold-text">7.8T</span></span>
+    <span class="stat-l">Market cap analyzed</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span class="gold-text">160</span>+</span>
+    <span class="stat-l">Countries in SpaceX report</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span class="gold-text">2026</span></span>
+    <span class="stat-l">Year founded</span>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div class="section" id="research">
+  <div class="sec-label">Research</div>
+  <div class="sec-h">Company deep-dives</div>
+  <div class="reports">
+
+    <a class="rcard" href="#" onclick="return false;">
+      <div class="rleft">
+        <span class="rticker">SPCX · Pre-IPO</span>
+        <div class="rtitle">SpaceX — Pre-IPO Initiation Report</div>
+        <div class="rdesc">SOTP valuation of Starlink, Commercial Launch, and Starship ahead of the June 2026 Nasdaq listing targeting $1.75 trillion.</div>
+        <div class="rmeta">
+          <span><i class="ti ti-calendar" style="font-size:12px"></i> May 2026</span>
+          <span><i class="ti ti-clock" style="font-size:12px"></i> 7 min read</span>
+          <span><i class="ti ti-file" style="font-size:12px"></i> SOTP · IPO Analysis</span>
+        </div>
+      </div>
+      <i class="ti ti-arrow-right rarrow"></i>
+    </a>
+
+    <a class="rcard" href="#" onclick="return false;">
+      <div class="rleft">
+        <span class="rticker">AAPL · Equity Research</span>
+        <div class="rtitle">Apple Inc. — Ecosystem Trap & Services Premium</div>
+        <div class="rdesc">Why Apple's $3.8T market cap sits below our bear case SOTP — and what China risk and AI uncertainty are costing the stock.</div>
+        <div class="rmeta">
+          <span><i class="ti ti-calendar" style="font-size:12px"></i> April 2026</span>
+          <span><i class="ti ti-clock" style="font-size:12px"></i> 6 min read</span>
+          <span><i class="ti ti-file" style="font-size:12px"></i> SOTP · Risk Analysis</span>
+        </div>
+      </div>
+      <i class="ti ti-arrow-right rarrow"></i>
+    </a>
+
+    <a class="rcard" href="#" onclick="return false;">
+      <div class="rleft">
+        <span class="rticker">TSLA · Equity Research</span>
+        <div class="rtitle">Tesla, Inc. — The Valuation Trap & BYD Threat</div>
+        <div class="rdesc">First ever annual revenue decline, BYD taking the #1 EV spot, and a stock price that lives entirely on the autonomy bet.</div>
+        <div class="rmeta">
+          <span><i class="ti ti-calendar" style="font-size:12px"></i> April 2026</span>
+          <span><i class="ti ti-clock" style="font-size:12px"></i> 6 min read</span>
+          <span><i class="ti ti-file" style="font-size:12px"></i> SOTP · Competitive</span>
+        </div>
+      </div>
+      <i class="ti ti-arrow-right rarrow"></i>
+    </a>
+
+    <div class="rcard-coming">
+      <div class="rleft">
+        <span class="rticker" style="background:var(--paper3);color:var(--ink3);">Coming · Summer 2026</span>
+        <div class="rtitle" style="color:var(--ink2);">NVIDIA, Amazon, Microsoft + more</div>
+        <div class="rdesc">Five new deep-dives dropping over summer. Subscribe to the newsletter to be notified when they land.</div>
+      </div>
+      <i class="ti ti-clock" style="font-size:18px;color:var(--ink3);flex-shrink:0;margin-top:3px;"></i>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="sec-label">Founder</div>
+  <div class="sec-h">About</div>
+  <div class="about">
+    <div class="av">A</div>
+    <div>
+      <div class="aname">Adam Vea Sulaye</div>
+      <div class="atitle">Founder & President · Age 15 · Dubai, UAE · Investment Banking Intern @ T&J Brothers Group, LLC</div>
+      <div class="abio">I started The Investment Lab because no club like it existed at my school. During my IB internship I built full equity research reports on SpaceX, Tesla, and Apple using real Wall Street valuation methods — SOTP, comparable company analysis, and probability-weighted scenarios. Everything published here is research I actually did, and I want to share how I did it with anyone willing to learn.</div>
+      <div class="atags">
+        <span class="atag">Equity Research</span>
+        <span class="atag">SOTP Valuation</span>
+        <span class="atag">Investment Banking</span>
+        <span class="atag">Finance Education</span>
+        <span class="atag">Dubai, UAE</span>
+      </div>
+      <div class="alinks">
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="alink">
+          <i class="ti ti-brand-linkedin" style="font-size:15px"></i> LinkedIn
+        </a>
+        <a href="mailto:your@email.com" class="alink">
+          <i class="ti ti-mail" style="font-size:15px"></i> Contact
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NEWSLETTER -->
+<div class="section" id="newsletter">
+  <div class="sec-label">Newsletter</div>
+  <div class="sec-h">The Lab Report</div>
+  <div class="nl-card">
+    <div class="nl-badge">Monthly · Free</div>
+    <h3>One company. Every month.</h3>
+    <p>Plain English, real data, real analysis. Written by a 15-year-old who actually does this professionally. No spam — just the breakdown, straight to your inbox.</p>
+    <form class="nl-form" onsubmit="handleSubscribe(event)">
+      <input class="nl-input" type="email" placeholder="your@email.com" required id="email-input" />
+      <button class="nl-btn" type="submit">Subscribe →</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-l">© 2026 The Investment Lab · Founded by Adam Vea Sulaye · Dubai, UAE</div>
+  <div class="footer-r">
+    <a href="#research">Research</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+function handleSubscribe(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const input = document.getElementById('email-input');
+  btn.textContent = 'Subscribed ✓';
+  btn.style.background = '#4CAF7D';
+  btn.style.color = '#fff';
+  input.value = '';
+  input.disabled = true;
+  btn.disabled = true;
+}
+</script>
+
+</body>
+</html>
